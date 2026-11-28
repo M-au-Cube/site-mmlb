@@ -1,6 +1,6 @@
 <title>Matthieu Moreau-Le Breton</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Matthieu Moreau-Le Breton, actuaire et data scientist : recherche sur la liquidité et les critères ISQ, projet de thèse (rentrée 2027) et association Convergence.">
+<meta name="description" content="Matthieu Moreau-Le Breton, actuaire et data scientist : recherche sur la liquidité et les critères I-S-Q, projets entrepreneuriaux (Convergence, Marguerite.com), enseignement et initiative politique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -128,6 +128,101 @@ p { margin: 0; max-width: 68ch; }
 .isq-rings .ring-i { fill: var(--navy); }
 .isq-rings .ring-label { font-family: var(--f-display); font-style: italic; font-size: 22px; text-anchor: middle; fill: var(--ink); }
 .isq-rings .ring-label:first-of-type { fill: var(--paper); }
+/* Briques colorées : projets entrepreneuriaux */
+:root {
+  --b-green: #E4F1E2; --b-green-ink: #1F4D23;
+  --b-yellow: #FBF1C7; --b-yellow-ink: #5A4500;
+  --t-green: #E6F2E4; --t-green-ink: #2E6B31;
+  --t-blue: #E3ECF8; --t-blue-ink: #1D4F8C;
+  --t-orange: #FCE9D8; --t-orange-ink: #A04F0D;
+  --t-yellow: #FBF1C7; --t-yellow-ink: #7A5D00;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --b-green: #18301B; --b-green-ink: #BFE3BE; --b-yellow: #33290A; --b-yellow-ink: #F2DD8C;
+  --t-green: #16291A; --t-green-ink: #9FD8A2; --t-blue: #142338; --t-blue-ink: #9CC0EE;
+  --t-orange: #33200F; --t-orange-ink: #F2B47C; --t-yellow: #302709; --t-yellow-ink: #EBD27A; } }
+:root[data-theme="dark"] {
+  --b-green: #18301B; --b-green-ink: #BFE3BE; --b-yellow: #33290A; --b-yellow-ink: #F2DD8C;
+  --t-green: #16291A; --t-green-ink: #9FD8A2; --t-blue: #142338; --t-blue-ink: #9CC0EE;
+  --t-orange: #33200F; --t-orange-ink: #F2B47C; --t-yellow: #302709; --t-yellow-ink: #EBD27A; }
+.ventures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.brick { display: grid; gap: .6rem; align-content: start; border-radius: 8px; padding: 1.5rem; min-width: 0; color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+.brick h3 { font-size: 1.6rem; }
+.brick .meta { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+.brick p { font-size: .95rem; }
+.brick .go { font-weight: 500; font-size: .92rem; }
+a.brick:hover { border-color: currentColor; }
+.brick-green { background: var(--b-green); color: var(--b-green-ink); }
+.brick-yellow { background: var(--b-yellow); color: var(--b-yellow-ink); }
+.brick-uk { background: linear-gradient(135deg, #B3132B 0 50%, #13306B 50% 100%); color: #FFFFFF; }
+.brick-black { background: #111111; color: #F2F2F2; border-color: #2A2A2A; }
+.soon { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-mono); font-size: .75rem; letter-spacing: .04em; border: 1px dashed currentColor; border-radius: 3px; padding: .15rem .5rem; opacity: .85; }
+.objectives { list-style: none; counter-reset: obj; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.objectives li { counter-increment: obj; display: grid; gap: .4rem; align-content: start; background: var(--b-green); color: var(--b-green-ink); border-radius: 6px; padding: 1.25rem; }
+.objectives li::before { content: counter(obj); font-family: var(--f-display); font-size: 2rem; line-height: 1; }
+.card.tone { border-color: transparent; }
+.card.tone h4 { font-family: var(--f-display); font-size: 1.35rem; font-weight: 500; }
+.tone-green { background: var(--t-green); } .tone-green h4, .tone-green .meta { color: var(--t-green-ink); }
+.tone-blue { background: var(--t-blue); } .tone-blue h4, .tone-blue .meta { color: var(--t-blue-ink); }
+.tone-orange { background: var(--t-orange); } .tone-orange h4, .tone-orange .meta { color: var(--t-orange-ink); }
+.tone-yellow { background: var(--t-yellow); } .tone-yellow h4, .tone-yellow .meta { color: var(--t-yellow-ink); }
+.card.tone .muted { color: var(--ink); opacity: .78; }
+
+/* Chaire I-S-Q */
+.chair { display: grid; gap: 1rem; }
+.chair-lead { justify-self: center; text-align: center; border: 1px solid var(--brass); border-radius: 6px; padding: .75rem 1.25rem; background: var(--brass-soft); display: grid; gap: .1rem; }
+.chair-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.chair-team > div { border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: grid; gap: .3rem; align-content: start; background: var(--paper); min-width: 0; }
+.chair-team .glyph { font-family: var(--f-display); font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--brass); }
+
+/* Éducation : cours et aperçus */
+.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+.course { display: grid; gap: .6rem; align-content: start; border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; background: var(--surface); min-width: 0; position: relative; overflow: hidden; }
+.course::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--accent); }
+.course .meta { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); letter-spacing: .03em; }
+.course h4 { font-family: var(--f-display); font-size: 1.35rem; font-weight: 500; line-height: 1.25; }
+.course-toc { margin: 0; padding-left: 1.3rem; font-size: .88rem; color: var(--muted); display: grid; gap: .1rem; }
+.course-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+button.btn { font: inherit; font-weight: 500; font-size: .92rem; background: transparent; cursor: pointer; }
+.btn-quiet { border-color: var(--line); color: var(--muted); }
+.viewer { width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 0; border-radius: 8px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.viewer::backdrop { background: rgba(11,20,33,.6); }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.viewer-bar strong { font-weight: 600; font-size: .95rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-close { border: 0; background: none; font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer; padding: .25rem .5rem; }
+.slide { aspect-ratio: 16 / 9; margin: 1rem; border: 1px solid var(--line); border-radius: 4px; background: #FFFFFF; color: #0F1B2B; display: grid; overflow: hidden; container-type: inline-size; }
+.slide.is-title { background: var(--accent); color: #FFFFFF; align-content: center; padding: 6cqw; gap: 1.5cqw; }
+.slide.is-title h5 { font-family: var(--f-display); font-weight: 500; font-size: 5cqw; line-height: 1.1; margin: 0; }
+.slide.is-title p { font-size: 2.2cqw; font-style: italic; max-width: none; }
+.slide.is-title small { font-size: 1.5cqw; margin-top: 3cqw; opacity: .9; }
+.slide.is-content { grid-template-columns: 1fr 34%; grid-template-rows: auto 1fr auto; gap: 2cqw 3cqw; padding: 4cqw 5cqw 2.5cqw; }
+.slide-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 2cqw; }
+.slide-num { flex: none; width: 5.5cqw; height: 5.5cqw; border-radius: 50%; background: var(--accent); color: #FFFFFF; display: grid; place-items: center; font-family: var(--f-display); font-weight: 600; font-size: 2.2cqw; }
+.slide-head h5 { font-family: var(--f-display); font-weight: 600; font-size: 3.1cqw; line-height: 1.15; margin: 0; color: #1C3152; }
+.slide ul { margin: 0; padding-left: 2.4cqw; display: grid; gap: 1.2cqw; align-content: start; font-size: 1.85cqw; line-height: 1.35; }
+.slide aside { background: color-mix(in srgb, var(--accent) 12%, #FFFFFF); border-radius: 1cqw; padding: 2.2cqw; display: grid; gap: 1.2cqw; align-content: start; }
+.slide aside b { font-size: 1.4cqw; color: var(--accent); letter-spacing: .04em; }
+.slide aside span { font-family: var(--f-display); font-style: italic; font-size: 2cqw; line-height: 1.35; }
+.slide-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 1.2cqw; color: #5B6675; }
+.viewer-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1rem 1rem; }
+.viewer-nav .btn, .viewer-nav .count { white-space: nowrap; }
+.cards-2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.viewer-nav .count { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); }
+
+/* Collection je-suis-les-sciences */
+.collection { background: #111111; color: #F2F2F2; border-radius: 8px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.25rem; }
+.collection h3 { color: #FFFFFF; }
+.collection p { color: #D5D5D5; }
+.sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.sites > div { border: 1px solid #333333; border-radius: 6px; padding: 1rem; display: grid; gap: .35rem; min-width: 0; }
+.sites .url { font-family: var(--f-mono); font-size: .85rem; overflow-wrap: anywhere; color: #FFFFFF; }
+.sites .soon { color: #BDBDBD; }
+.tpe { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2rem); }
+
+.card .more { color: var(--navy); font-weight: 500; font-size: .92rem; }
+a.card { text-decoration: none; color: var(--ink); }
+a.card:hover { border-color: var(--brass); }
+[id] { scroll-margin-top: 4rem; }
 footer { border-top: 1px solid var(--line); }
 footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; font-size: .88rem; color: var(--muted); }
 
@@ -142,6 +237,16 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
   .isq { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .isq .stack { justify-self: stretch; }
   .kv dd { margin-bottom: .6rem; }
+  .ventures, .objectives, .sites { grid-template-columns: minmax(0, 1fr); }
+  .chair-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slide { aspect-ratio: auto; margin: .75rem; }
+  .slide.is-content { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: .75rem; }
+  .slide.is-title { padding: 1.5rem 1rem; gap: .5rem; }
+  .slide.is-title h5 { font-size: 1.5rem; } .slide.is-title p { font-size: 1rem; } .slide.is-title small { font-size: .8rem; }
+  .slide-num { width: 2rem; height: 2rem; font-size: .9rem; } .slide-head { gap: .6rem; } .slide-head h5 { font-size: 1.1rem; }
+  .slide ul { font-size: .9rem; padding-left: 1.1rem; gap: .4rem; }
+  .slide aside { padding: .75rem; gap: .3rem; border-radius: 4px; } .slide aside b { font-size: .75rem; } .slide aside span { font-size: .95rem; }
+  .slide-foot { font-size: .7rem; gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -163,6 +268,7 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
       <a href="#entrepreneuriat" data-tab="entrepreneuriat">Entrepreneuriat</a>
       <a href="#recherche" data-tab="recherche">Articles de recherche</a>
       <a href="#education" data-tab="education">Éducation</a>
+      <a href="#politique" data-tab="politique">Politique</a>
       <a href="#outils" data-tab="outils">Sites outils</a>
     </nav>
   </div>
@@ -181,14 +287,13 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
     <div class="stack">
       <h2>Profil</h2>
       <p class="lead">Actuaire diplômé et spécialiste en data science, je travaille sur la mesure des risques financiers et sur la finance durable.</p>
-      <p>Après le conseil actuariel (assurance vie, tables de mortalité, risque climatique), je travaille aujourd’hui sur la qualité des données à l’ACPR. En recherche, j’ai coécrit avec Frédéric Planchet un <a href="#recherche">article sur la mesure de la liquidité</a> des actifs financiers. Je prépare un <a href="#recherche">projet de thèse</a> pour la rentrée 2027 sur les critères ISQ, une évolution des critères ESG, appliqués au risque de crédit. Je préside aussi <a href="#entrepreneuriat">Convergence</a>, une association qui veut faire converger les données ESG des entreprises, des organisations publiques et des particuliers.</p>
+      <p>Après le conseil actuariel (assurance vie, tables de mortalité, risque climatique), je travaille aujourd’hui sur la qualité des données à l’ACPR. En recherche, j’ai coécrit avec Frédéric Planchet un <a href="#recherche">article sur la mesure de la liquidité</a> des actifs financiers. Je préside <a href="#convergence">Convergence</a>, une association qui veut faire converger les données ESG des entreprises, des organisations publiques et des particuliers, et je développe d’autres <a href="#entrepreneuriat">projets entrepreneuriaux</a>. J’enseigne aussi, et je prépare <a href="#cours">des cours</a> pour l’université.</p>
+      <p>Je suis motivé pour réaliser un <a href="#recherche">projet de thèse</a> sur les critères I-S-Q, une évolution des critères ESG appliquée au risque de crédit, à horizon septembre 2027, et je recherche un laboratoire et des financements. Après la publication de mes articles de recherche, mon objectif est de créer une <a href="#chaire">chaire pour développer et promouvoir les critères I-S-Q</a>.</p>
       <p>Passionné de mer et de voile, je suis membre des Jeunes IHEDN depuis septembre 2025.</p>
       <dl class="facts">
         <dt>Poste</dt><dd>Data Quality, ACPR (depuis 12/2025)</dd>
         <dt>Diplôme</dt><dd>Actuaire, EURIA (2024)</dd>
         <dt>Contact</dt><dd>matt.mlb@icloud.com</dd>
-        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/matthieu-moreau-le-breton-b0a248184/" target="_blank" rel="noopener">linkedin.com/in/matthieu-moreau-le-breton</a></dd>
-        <dt>GitHub</dt><dd><a href="https://github.com/M-au-Cube/" target="_blank" rel="noopener">github.com/M-au-Cube</a></dd>
       </dl>
     </div>
   </div>
@@ -203,9 +308,9 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
         <span class="more">Voir le projet →</span>
       </a>
       <a class="feature" href="#recherche">
-        <span class="eyebrow">Recherche · rentrée 2027</span>
-        <h3>Projet de thèse</h3>
-        <p>Des critères ESG aux critères ISQ (Inerte, Sensible, Qualité), appliqués à l’évaluation du risque de crédit.</p>
+        <span class="eyebrow">Recherche · horizon septembre 2027</span>
+        <h3>Projet de thèse et chaire I-S-Q</h3>
+        <p>Des critères ESG aux critères I-S-Q (Inerte, Sensible, Qualité), appliqués au risque de crédit. Je recherche un laboratoire et des financements.</p>
         <span class="more">Voir le projet →</span>
       </a>
     </div>
@@ -218,6 +323,18 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
       <li><span class="when">01/2025 – 07/2025</span><div class="what"><h4>Consultant actuaire vie</h4><span class="org">EY</span><p>Missions en assurance vie et modélisation financière ; Excel avancé et VBA.</p></div></li>
       <li><span class="when">06/2023 – 09/2024</span><div class="what"><h4>Consultant en actuariat</h4><span class="org">Prim’Act</span><p>Certification et suivi de tables de mortalité ; analyse de l’impact du changement climatique en assurance. Mémoire sur le risque de liquidité, avec la proposition d’un indicateur de liquidité.</p></div></li>
       <li><span class="when">06/2020 – 07/2020</span><div class="what"><h4>Assistant chercheur</h4><span class="org">Université Paris-Saclay</span><p>Modélisation de phénomènes aléatoires en Python : marches aléatoires, processus de Galton-Watson, modèles autorégressifs.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="stack" id="formation">
+    <div class="section-head"><span class="eyebrow">Éducation</span><h3>Formation</h3></div>
+    <p class="muted">Des mathématiques et de la physique à l’actuariat, en passant par la data science.</p>
+    <ol class="timeline">
+      <li class="next"><span class="when">Sept. 2027 →</span><div class="what"><h4>Doctorat (projet)</h4><span class="org">Critères I-S-Q et évaluation du risque de crédit</span><p>À la recherche d’un laboratoire et de financements.</p></div></li>
+      <li><span class="when">2022 – 2024</span><div class="what"><h4>Diplôme d’actuaire</h4><span class="org">EURIA, Euro-Institut d’Actuariat</span></div></li>
+      <li><span class="when">2021 – 2022</span><div class="what"><h4>M1 ISADS, Data Science</h4><span class="org">UVSQ, Université Paris-Saclay</span></div></li>
+      <li><span class="when">2018 – 2021</span><div class="what"><h4>Double licence Mathématiques–Physique</h4><span class="org">UVSQ, Université Paris-Saclay</span></div></li>
+      <li><span class="when">2018</span><div class="what"><h4>Baccalauréat scientifique</h4><span class="org">Mention Très Bien</span></div></li>
     </ol>
   </div>
 
@@ -254,16 +371,69 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
       </div>
     </div>
   </div>
+
+  <div class="stack">
+    <div class="section-head"><span class="eyebrow">En ligne</span><h3>Me retrouver</h3></div>
+    <div class="cards">
+      <a class="card" href="https://www.linkedin.com/in/matthieu-moreau-le-breton-b0a248184/" target="_blank" rel="noopener">
+        <span class="meta">Réseau</span><h4>LinkedIn</h4><p class="muted">Parcours détaillé et actualités.</p>
+      </a>
+      <a class="card" href="https://github.com/M-au-Cube/" target="_blank" rel="noopener">
+        <span class="meta">Code</span><h4>GitHub</h4><p class="muted">Mes dépôts : applications Streamlit, Convergence, et le code de ce site.</p>
+      </a>
+    </div>
+  </div>
 </section>
 
 <!-- ============ ENTREPRENEURIAT ============ -->
 <section class="panel" id="panel-entrepreneuriat" data-panel="entrepreneuriat" aria-label="Entrepreneuriat" hidden>
   <div class="stack">
     <span class="eyebrow">Entrepreneuriat</span>
-    <h2>Convergence</h2>
+    <h2>Mes quatre premiers projets</h2>
+    <p class="lead">Une association, une startup, un institut et une collection éducative : quatre façons de mettre les données et le savoir au service de projets utiles.</p>
+  </div>
+
+  <div class="ventures">
+    <a class="brick brick-green" href="#convergence">
+      <span class="meta">Association · depuis 2025</span>
+      <h3>Convergence</h3>
+      <p>Faire converger les données ESG des entreprises, des organisations publiques et des particuliers pour accélérer la transition durable.</p>
+      <span class="go">Découvrir le projet ↓</span>
+    </a>
+    <div class="brick brick-yellow">
+      <span class="meta">Startup · courtage en assurance</span>
+      <h3>Marguerite.com</h3>
+      <p>Un courtier moderne qui permet de sélectionner ses assurances garantie par garantie, le tout de façon dématérialisée sur internet. Une version Particulier et une version Pro pour les indépendants.</p>
+      <span class="soon">Lien à venir</span>
+    </div>
+    <div class="brick brick-uk">
+      <span class="meta">Institut · Royaume-Uni</span>
+      <h3>The British Institute for AI</h3>
+      <p>Un institut d’intelligence artificielle britannique. Cofondateurs : Patrick Reynolds, Matthieu Moreau et Matthieu Reynolds.</p>
+      <span class="soon">Lien à venir</span>
+    </div>
+    <a class="brick brick-black" href="#collection">
+      <span class="meta">Collection éducative</span>
+      <h3>je-suis-les-sciences.com</h3>
+      <p>Des cours et des parcours d’apprentissage interactifs jusqu’au niveau L3 : mathématiques, physique-chimie, biologie et économie.</p>
+      <span class="soon">Lien à venir</span>
+    </a>
+  </div>
+
+  <div class="stack" id="convergence">
+    <div class="section-head"><span class="eyebrow">Projet 1 · Association</span><h3>Convergence</h3></div>
     <p class="lead">« Grâce aux données, faire converger les habitudes vers un avenir durable. »</p>
     <p>Convergence veut devenir un acteur neutre et de confiance, qui accélère la transition durable. Le projet relie trois publics autour d’un référentiel commun de données ESG : les entreprises, l’État et les organisations publiques, et les particuliers.</p>
     <a class="btn" href="https://m-au-cube.github.io/Convergence-2026/" target="_blank" rel="noopener">Visiter le site de Convergence</a>
+  </div>
+
+  <div class="stack">
+    <div class="section-head"><span class="eyebrow">Mission</span><h3>Les trois objectifs de l’association</h3></div>
+    <ol class="objectives">
+      <li>Connecter les acteurs de la durabilité aux acteurs de l’économie réelle.</li>
+      <li>Créer des outils pour la transition durable.</li>
+      <li>Être force d’initiative pour améliorer la clarté du cadre et des objectifs de la transition durable.</li>
+    </ol>
   </div>
 
   <div class="thesis">
@@ -284,11 +454,11 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
 
   <div class="stack">
     <div class="section-head"><span class="eyebrow">L’offre</span><h3>Quatre briques sur toute la chaîne ESG</h3></div>
-    <div class="cards">
-      <div class="card"><span class="meta">Entreprises et organisations publiques</span><h4>Transparence</h4><p class="muted">Un tableau de bord ESG pour produire des rapports, prendre des décisions durables et trouver des partenaires engagés dans la transition.</p></div>
-      <div class="card"><span class="meta">Entreprises</span><h4>Résilience</h4><p class="muted">Des questionnaires et des audits ESG pour évaluer et renforcer ses pratiques durables.</p></div>
-      <div class="card"><span class="meta">Consommateurs</span><h4>Evidence</h4><p class="muted">Une application mobile, conçue pour et par les consommateurs, qui évalue les produits en les scannant.</p></div>
-      <div class="card"><span class="meta">Socle commun</span><h4>Cohérence</h4><p class="muted">La base de données centrale de Convergence, qui structure et unifie les données recueillies.</p></div>
+    <div class="cards cards-2">
+      <div class="card tone tone-green"><span class="meta">Entreprises et organisations publiques</span><h4>Transparence</h4><p class="muted">Un tableau de bord ESG pour produire des rapports, prendre des décisions durables et trouver des partenaires engagés dans la transition.</p></div>
+      <div class="card tone tone-blue"><span class="meta">Entreprises</span><h4>Résilience</h4><p class="muted">Des questionnaires et des audits ESG pour évaluer et renforcer ses pratiques durables.</p></div>
+      <div class="card tone tone-orange"><span class="meta">Consommateurs</span><h4>Evidence</h4><p class="muted">Une application mobile, conçue pour et par les consommateurs, qui évalue les produits en les scannant.</p></div>
+      <div class="card tone tone-yellow"><span class="meta">Socle commun</span><h4>Cohérence</h4><p class="muted">La base de données centrale de Convergence, qui structure et unifie les données recueillies.</p></div>
     </div>
   </div>
 
@@ -330,7 +500,8 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
   </div>
 
   <div class="stack">
-    <div class="section-head"><span class="eyebrow">Projet de thèse · rentrée 2027</span><h3>De l’ESG à l’ISQ</h3></div>
+    <div class="section-head"><span class="eyebrow">Projet de thèse · horizon septembre 2027</span><h3>De l’ESG à l’I-S-Q</h3></div>
+    <p>Je suis motivé pour réaliser un projet de thèse sur ce sujet à horizon septembre 2027, et je recherche un laboratoire et des financements.</p>
     <div class="thesis">
       <div class="isq">
         <svg class="isq-rings" viewBox="0 0 240 240" role="img" aria-label="Trois cercles concentriques : I au centre, S autour, Q à l’extérieur">
@@ -342,7 +513,7 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
           <text x="120" y="32" class="ring-label">Q</text>
         </svg>
         <div class="stack">
-          <p>Les critères ESG (Environnement, Social, Gouvernance) dominent l’investissement responsable, mais les agences de notation attribuent souvent des notes très différentes à une même entreprise. Le cadre ISQ propose une autre organisation : trois cercles hiérarchiques au lieu d’une moyenne de trois piliers supposés équivalents.</p>
+          <p>Les critères ESG (Environnement, Social, Gouvernance) dominent l’investissement responsable, mais les agences de notation attribuent souvent des notes très différentes à une même entreprise. Le cadre I-S-Q propose une autre organisation : trois cercles hiérarchiques au lieu d’une moyenne de trois piliers supposés équivalents.</p>
           <dl class="kv">
             <dt>I · Inerte</dt><dd>Le socle mesurable : émissions, eau, polluants, déchets, sols, énergie. Une condition.</dd>
             <dt>S · Sensible</dt><dd>Les effets sur les humains et les autres êtres sensibles : santé, sécurité, droits, conditions de travail, bien-être animal. Une condition.</dd>
@@ -354,11 +525,25 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
       <p>La thèse appliquera ensuite ces critères à une nouvelle évaluation du risque de crédit. L’idée est que des critères plus cohérents permettent de mieux comprendre ce risque.</p>
       <dl class="kv">
         <dt>Hypothèses testées</dt><dd>Les notations ESG divergent en partie à cause de leurs définitions, pondérations et mesures. Une structure hiérarchique I → S → Q réduit ces incohérences, résiste mieux aux changements d’indicateurs et de pondérations, et donne des classements plus lisibles pour les investisseurs.</dd>
-        <dt>Méthode</dt><dd>Revue de littérature, taxonomie ESG → ISQ avec plusieurs codeurs, panel de plusieurs centaines d’entreprises, tests de convergence (Spearman, Kendall), analyses de sensibilité par Monte-Carlo, validation externe sur des résultats observés (émissions, incidents, controverses, sanctions).</dd>
-        <dt>Établissement</dt><dd><span class="todo">À compléter</span></dd>
-        <dt>Direction de thèse</dt><dd><span class="todo">À compléter</span></dd>
-        <dt>Début prévu</dt><dd>Rentrée 2027</dd>
+        <dt>Méthode</dt><dd>Revue de littérature, taxonomie ESG → I-S-Q avec plusieurs codeurs, panel de plusieurs centaines d’entreprises, tests de convergence (Spearman, Kendall), analyses de sensibilité par Monte-Carlo, validation externe sur des résultats observés (émissions, incidents, controverses, sanctions).</dd>
+        <dt>Laboratoire</dt><dd>En recherche d’un laboratoire d’accueil</dd>
+        <dt>Financement</dt><dd>En recherche de financements</dd>
+        <dt>Horizon</dt><dd>Septembre 2027</dd>
       </dl>
+    </div>
+  </div>
+
+  <div class="stack" id="chaire">
+    <div class="section-head"><span class="eyebrow">Ambition</span><h3>Une chaire pour les critères I-S-Q</h3></div>
+    <p>Après la publication de mes articles de recherche, mon objectif est de créer une chaire pour développer et promouvoir les critères I-S-Q. Le sujet mérite une chaire à lui seul : idéalement, quatre doctorants et un encadrant, avec un doctorant par critère et un profil poussé en data science au service des trois autres chercheurs.</p>
+    <div class="thesis chair">
+      <div class="chair-lead"><span class="eyebrow">Encadrement</span><strong>Un encadrant</strong></div>
+      <div class="chair-team">
+        <div><span class="glyph">I</span><h4>Doctorant · Inerte</h4><p class="muted">Le socle mesurable : émissions, ressources, pollutions.</p></div>
+        <div><span class="glyph">S</span><h4>Doctorant · Sensible</h4><p class="muted">Les effets sur les humains et les êtres sensibles.</p></div>
+        <div><span class="glyph">Q</span><h4>Doctorant · Qualité</h4><p class="muted">Gouvernance, transparence et robustesse de l’action.</p></div>
+        <div><span class="glyph">{ }</span><h4>Doctorant · Data science</h4><p class="muted">Données, modèles et outils au service des trois autres chercheurs.</p></div>
+      </div>
     </div>
   </div>
 
@@ -388,40 +573,163 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
 <section class="panel" id="panel-education" data-panel="education" aria-label="Éducation" hidden>
   <div class="stack">
     <span class="eyebrow">Éducation</span>
-    <h2>Formation</h2>
-    <p class="lead">Des mathématiques et de la physique à l’actuariat, en passant par la data science.</p>
+    <h2>Enseigner et transmettre</h2>
+    <p class="lead">Des cours pour l’université, une première expérience d’enseignement et d’encadrement, et des projets pour apprendre l’économie et les sciences autrement.</p>
   </div>
-  <ol class="timeline">
-    <li class="next"><span class="when">2027 →</span><div class="what"><h4>Doctorat (projet)</h4><span class="org">Critères ISQ et évaluation du risque de crédit</span><p><span class="todo">À compléter : établissement</span></p></div></li>
-    <li><span class="when">2022 – 2024</span><div class="what"><h4>Diplôme d’actuaire</h4><span class="org">EURIA, Euro-Institut d’Actuariat</span></div></li>
-    <li><span class="when">2021 – 2022</span><div class="what"><h4>M1 ISADS, Data Science</h4><span class="org">UVSQ, Université Paris-Saclay</span></div></li>
-    <li><span class="when">2018 – 2021</span><div class="what"><h4>Double licence Mathématiques–Physique</h4><span class="org">UVSQ, Université Paris-Saclay</span></div></li>
-    <li><span class="when">2018</span><div class="what"><h4>Baccalauréat scientifique</h4><span class="org">Mention Très Bien</span></div></li>
-  </ol>
+
+  <div class="stack" id="cours">
+    <div class="section-head"><span class="eyebrow">À l’université</span><h3>Les cours que je peux donner</h3></div>
+    <p>Cinq cours, de la réglementation prudentielle à la data science. Pour chacun, un aperçu d’une dizaine de diapositives donne un avant-goût du contenu : feuilletez-le ici ou téléchargez-le au format PowerPoint.</p>
+<!-- cours:debut -->
+    <div class="courses">
+      <article class="course" style="--accent:#1C3152">
+        <span class="meta">Master 1 et 2 · actuariat, finance, gestion des risques</span>
+        <h4>La norme prudentielle Solvabilité II</h4>
+        <p class="muted">Comprendre le cadre européen de solvabilité des assureurs</p>
+        <ol class="course-toc"><li>Pourquoi une norme prudentielle ?</li><li>Les trois piliers</li><li>Le bilan économique</li><li>Le Best Estimate</li><li>Le capital de solvabilité requis (SCR)</li><li>MCR et ratio de solvabilité</li><li>Pilier 2 : gouvernance et ORSA</li><li>Pilier 3 : reporting et transparence</li><li>La révision de Solvabilité II</li><li>Synthèse et exercice</li></ol>
+        <div class="course-actions">
+          <button type="button" class="btn" data-course="solvabilite-2">Feuilleter l’aperçu</button>
+          <a class="btn btn-quiet" href="assets/cours/Cours_Solvabilite_II.pptx" download>Télécharger (.pptx)</a>
+        </div>
+      </article>
+      <article class="course" style="--accent:#2F6B5E">
+        <span class="meta">Master 1 et 2 · actuariat, data science, audit</span>
+        <h4>Qualité des données et gouvernance en assurance</h4>
+        <p class="muted">De l’exigence réglementaire à la pratique quotidienne</p>
+        <ol class="course-toc"><li>Pourquoi la donnée est un enjeu de solvabilité</li><li>Les critères de qualité</li><li>Le cycle de vie de la donnée</li><li>Les rôles de la gouvernance</li><li>Dictionnaire et référentiels</li><li>Les contrôles</li><li>Indicateurs et tableaux de bord</li><li>Le cadre réglementaire</li><li>Data science et qualité</li><li>Synthèse et cas pratique</li></ol>
+        <div class="course-actions">
+          <button type="button" class="btn" data-course="qualite-donnees">Feuilleter l’aperçu</button>
+          <a class="btn btn-quiet" href="assets/cours/Cours_Qualite_des_donnees.pptx" download>Télécharger (.pptx)</a>
+        </div>
+      </article>
+      <article class="course" style="--accent:#6B3FA0">
+        <span class="meta">Licence 3 et Master 1 · mathématiques appliquées, économie, actuariat</span>
+        <h4>Introduction au machine learning (R, Python)</h4>
+        <p class="muted">Les méthodes essentielles, appliquées à l’assurance et à la finance</p>
+        <ol class="course-toc"><li>Qu’est-ce que l’apprentissage automatique ?</li><li>Préparer les données</li><li>Régression linéaire et logistique</li><li>Arbres de décision et forêts aléatoires</li><li>Le boosting</li><li>Évaluer un modèle</li><li>Apprentissage non supervisé</li><li>Les outils : R et Python</li><li>Interprétabilité et éthique</li><li>Synthèse et projet</li></ol>
+        <div class="course-actions">
+          <button type="button" class="btn" data-course="machine-learning">Feuilleter l’aperçu</button>
+          <a class="btn btn-quiet" href="assets/cours/Cours_Introduction_Machine_Learning.pptx" download>Télécharger (.pptx)</a>
+        </div>
+      </article>
+      <article class="course" style="--accent:#3C7A3B">
+        <span class="meta">Master 1 et 2 · finance, actuariat, développement durable</span>
+        <h4>Durabilité en Banque-Assurance et critères ESG</h4>
+        <p class="muted">Risques, réglementation et limites des notations ESG</p>
+        <ol class="course-toc"><li>Pourquoi la durabilité concerne la finance</li><li>Les critères ESG</li><li>Le cadre européen</li><li>Des notations ESG qui divergent</li><li>Banque : climat et risque de crédit</li><li>Assurance : souscription et placements</li><li>Les stratégies d’investissement responsable</li><li>Données et reporting</li><li>Limites de l’ESG et cadre I-S-Q</li><li>Synthèse et étude de cas</li></ol>
+        <div class="course-actions">
+          <button type="button" class="btn" data-course="durabilite-esg">Feuilleter l’aperçu</button>
+          <a class="btn btn-quiet" href="assets/cours/Cours_Durabilite_ESG.pptx" download>Télécharger (.pptx)</a>
+        </div>
+      </article>
+      <article class="course" style="--accent:#8E6D22">
+        <span class="meta">Master 1 et 2 · finance, actuariat, gestion des risques</span>
+        <h4>Gestion des risques financiers</h4>
+        <p class="muted">Marché, crédit et liquidité</p>
+        <ol class="course-toc"><li>Panorama des risques financiers</li><li>Risque de marché : la mesure</li><li>Risque de marché : la couverture</li><li>Risque de crédit : les composantes</li><li>Risque de crédit : les modèles</li><li>Risque de liquidité : définitions</li><li>Mesurer la liquidité d’un actif</li><li>Gestion actif-passif</li><li>Stress tests et appétence au risque</li><li>Synthèse et exercice</li></ol>
+        <div class="course-actions">
+          <button type="button" class="btn" data-course="risques-financiers">Feuilleter l’aperçu</button>
+          <a class="btn btn-quiet" href="assets/cours/Cours_Gestion_des_risques_financiers.pptx" download>Télécharger (.pptx)</a>
+        </div>
+      </article>
+    </div>
+    <script type="application/json" id="cours-data">[{"id": "solvabilite-2", "titre": "La norme prudentielle Solvabilité II", "sous_titre": "Comprendre le cadre européen de solvabilité des assureurs", "public": "Master 1 et 2 · actuariat, finance, gestion des risques", "accent": "1C3152", "fichier": "Cours_Solvabilite_II.pptx", "diapos": [{"t": "Pourquoi une norme prudentielle ?", "b": ["L’assureur encaisse la prime avant de payer le sinistre : c’est l’inversion du cycle de production", "Le superviseur doit s’assurer que les engagements envers les assurés seront tenus", "Solvabilité I reposait sur des exigences forfaitaires, peu sensibles au risque réel", "Solvabilité II (directive 2009/138/CE) s’applique depuis le 1er janvier 2016"], "k": "Objectif : protéger les assurés en exigeant un capital proportionné aux risques réellement pris."}, {"t": "Les trois piliers", "b": ["Pilier 1 : exigences quantitatives (bilan économique, SCR, MCR, fonds propres)", "Pilier 2 : gouvernance, gestion des risques et ORSA", "Pilier 3 : information du superviseur et du public", "Les trois piliers se renforcent : un chiffre n’a de valeur que s’il est gouverné et publié"], "k": "Mesurer · Gouverner · Publier"}, {"t": "Le bilan économique", "b": ["Les actifs sont évalués en valeur de marché", "Les provisions techniques = meilleure estimation (Best Estimate) + marge de risque", "Les fonds propres sont l’écart entre actifs et passifs, classés en trois niveaux (tiers 1, 2, 3)", "Fin de la prudence implicite : la prudence est désormais explicite, dans le capital"], "k": "Fonds propres = Actifs en valeur de marché − (Best Estimate + Marge de risque) − Autres passifs"}, {"t": "Le Best Estimate", "b": ["Moyenne pondérée par les probabilités des flux futurs de trésorerie", "Actualisation avec la courbe des taux sans risque publiée par l’EIOPA", "Hypothèses réalistes : mortalité, rachats, frais, revalorisation", "Respect de la frontière des contrats : seuls les engagements existants sont projetés"], "k": "BE = Σ E[flux de l’année t] × facteur d’actualisation(t)"}, {"t": "Le capital de solvabilité requis (SCR)", "b": ["Montant permettant d’absorber une perte bicentenaire : VaR à 99,5 % sur un an", "Formule standard : modules marché, souscription vie, non-vie, santé, contrepartie", "Agrégation par matrices de corrélation, puis ajout du risque opérationnel", "Alternative : modèle interne, total ou partiel, approuvé par le superviseur"], "k": "SCR = BSCR + SCR opérationnel − ajustements (impôts différés, participation aux bénéfices)"}, {"t": "MCR et ratio de solvabilité", "b": ["Le MCR est le minimum absolu (VaR à 85 %), sous lequel l’agrément est menacé", "Ratio de solvabilité = fonds propres éligibles / SCR", "Sous 100 % : plan de rétablissement exigé par le superviseur", "En pratique, les assureurs pilotent un ratio cible nettement supérieur à 100 %"], "k": "Ratio = FP éligibles ÷ SCR · seuil réglementaire 100 %"}, {"t": "Pilier 2 : gouvernance et ORSA", "b": ["Quatre fonctions clés : gestion des risques, conformité, audit interne, actuarielle", "Principe des « quatre yeux » et exigences de compétence et d’honorabilité", "ORSA : évaluation interne et prospective des risques et de la solvabilité", "Principe de la personne prudente pour les placements"], "k": "L’ORSA relie la stratégie, l’appétence au risque et le besoin de capital."}, {"t": "Pilier 3 : reporting et transparence", "b": ["QRT : états quantitatifs trimestriels et annuels envoyés au superviseur", "RSR : rapport régulier au contrôleur, non public", "SFCR : rapport public sur la solvabilité et la situation financière", "En France, le contrôle est assuré par l’ACPR, en lien avec l’EIOPA"], "k": "La qualité des données conditionne la fiabilité de tout le reporting."}, {"t": "La révision de Solvabilité II", "b": ["Revue engagée par la Commission européenne à partir de 2020", "Proportionnalité renforcée pour les petits organismes", "Prise en compte des risques de durabilité et des scénarios climatiques dans l’ORSA", "Ajustements de la marge de risque et des mesures de long terme, application prévue en 2027"], "k": "Une norme vivante, qui intègre progressivement les enjeux climatiques."}, {"t": "Synthèse et exercice", "b": ["Solvabilité II = bilan économique + capital fondé sur le risque + gouvernance + transparence", "Exercice : construire le bilan simplifié d’un assureur vie et calculer son ratio", "Étude de cas : lecture critique d’un SFCR publié", "Pour aller plus loin : textes de l’EIOPA, notices et publications de l’ACPR"], "k": "Savoir lire un SFCR, c’est comprendre la santé d’un assureur."}]}, {"id": "qualite-donnees", "titre": "Qualité des données et gouvernance en assurance", "sous_titre": "De l’exigence réglementaire à la pratique quotidienne", "public": "Master 1 et 2 · actuariat, data science, audit", "accent": "2F6B5E", "fichier": "Cours_Qualite_des_donnees.pptx", "diapos": [{"t": "Pourquoi la donnée est un enjeu de solvabilité", "b": ["Provisions, SCR, tarification et reporting reposent tous sur des données", "Une erreur en amont se propage dans tous les calculs en aval", "Le superviseur contrôle la qualité des données, pas seulement les résultats", "La donnée est un actif : elle se gouverne, se mesure et s’entretient"], "k": "« Garbage in, garbage out » : un modèle n’est jamais meilleur que ses données."}, {"t": "Les critères de qualité", "b": ["Solvabilité II exige des données exhaustives, exactes et appropriées", "Dimensions usuelles complémentaires : cohérence, fraîcheur, unicité, validité", "Chaque critère se traduit en règles de contrôle mesurables", "Le niveau d’exigence dépend de l’usage de la donnée"], "k": "Exhaustives · Exactes · Appropriées"}, {"t": "Le cycle de vie de la donnée", "b": ["Collecte : systèmes de gestion, partenaires, sources externes", "Stockage et transformation : entrepôts, flux, retraitements", "Usage : calculs actuariels, comptables, pilotage", "Archivage et traçabilité : savoir reconstituer un chiffre (lignage)"], "k": "Collecte → Stockage → Transformation → Usage → Archivage"}, {"t": "Les rôles de la gouvernance", "b": ["Propriétaire de la donnée (data owner) : responsable métier", "Intendant de la donnée (data steward) : garant de la qualité au quotidien", "Directeur des données (CDO) et comité de gouvernance", "Fonctions clés Solvabilité II, notamment la fonction actuarielle"], "k": "Une donnée sans propriétaire est une donnée sans qualité."}, {"t": "Dictionnaire et référentiels", "b": ["Répertoire des données utilisées dans les calculs prudentiels", "Glossaire métier : une définition unique pour chaque notion", "Données de référence partagées (produits, tiers, garanties)", "Documentation des transformations et des hypothèses"], "k": "Exemple : « date d’effet » a-t-elle la même définition en gestion et en actuariat ?"}, {"t": "Les contrôles", "b": ["Contrôles de format et de bornes (âge, dates, montants)", "Contrôles de cohérence entre champs et entre systèmes", "Réconciliations avec la comptabilité et les périodes précédentes", "Contrôles automatisés en Python ou SQL, journalisés"], "k": "Alerte type : une date de sinistre antérieure à la date de souscription."}, {"t": "Indicateurs et tableaux de bord", "b": ["Taux de complétude, taux d’anomalies, délai de correction", "Seuils de tolérance définis avec les métiers", "Tableau de bord partagé et revue régulière en comité", "Plan de remédiation priorisé selon l’impact sur les calculs"], "k": "Ce qui n’est pas mesuré ne s’améliore pas."}, {"t": "Le cadre réglementaire", "b": ["Solvabilité II : exigences de qualité des données pour les provisions techniques", "BCBS 239 : principes d’agrégation des données de risque pour les banques", "RGPD : protection des données personnelles", "DORA : résilience opérationnelle numérique, applicable depuis janvier 2025"], "k": "Plusieurs textes, une même attente : des données fiables, traçables et sécurisées."}, {"t": "Data science et qualité", "b": ["Détection d’anomalies par méthodes statistiques ou apprentissage automatique", "Imputation raisonnée des valeurs manquantes, documentée", "Profilage automatique des bases pour découvrir les règles implicites", "Attention : un modèle d’IA ne doit jamais inventer une donnée chiffrée"], "k": "L’automatisation accélère le contrôle, la gouvernance garde la décision."}, {"t": "Synthèse et cas pratique", "b": ["Qualité = critères mesurables + rôles clairs + contrôles + suivi", "Cas pratique : auditer une base de contrats en Python ou SQL", "Livrable : rapport d’anomalies et plan de remédiation", "Pour aller plus loin : publications de l’ACPR et de l’EIOPA sur la qualité des données"], "k": "Une donnée de qualité est une donnée dont on peut répondre."}]}, {"id": "machine-learning", "titre": "Introduction au machine learning (R, Python)", "sous_titre": "Les méthodes essentielles, appliquées à l’assurance et à la finance", "public": "Licence 3 et Master 1 · mathématiques appliquées, économie, actuariat", "accent": "6B3FA0", "fichier": "Cours_Introduction_Machine_Learning.pptx", "diapos": [{"t": "Qu’est-ce que l’apprentissage automatique ?", "b": ["Apprendre une règle de décision à partir d’exemples plutôt que la programmer", "Supervisé : prédire une variable connue (sinistre, défaut, prix)", "Non supervisé : découvrir des structures (segments, anomalies)", "Applications : tarification, fraude, résiliation, risque de crédit"], "k": "Données + algorithme → modèle → prédictions"}, {"t": "Préparer les données", "b": ["Nettoyage : valeurs manquantes, doublons, valeurs aberrantes", "Encodage des variables qualitatives, normalisation des variables continues", "Séparation apprentissage / test, sans fuite d’information", "80 % du temps d’un projet est souvent consacré aux données"], "k": "Un bon jeu de données vaut mieux qu’un algorithme sophistiqué."}, {"t": "Régression linéaire et logistique", "b": ["Régression linéaire : prédire une valeur continue", "Régression logistique : prédire une probabilité (défaut, résiliation)", "Les modèles linéaires généralisés (GLM) sont la base de la tarification", "Coefficients lisibles : un modèle simple et interprétable"], "k": "P(défaut) = 1 / (1 + e^−(β₀ + β₁x₁ + … + βₚxₚ))"}, {"t": "Arbres de décision et forêts aléatoires", "b": ["Un arbre découpe l’espace par une suite de questions simples", "Seul, il est instable et sur-apprend facilement", "La forêt aléatoire agrège des centaines d’arbres (bagging)", "Mesure de l’importance des variables"], "k": "Beaucoup d’arbres imparfaits font une forêt robuste."}, {"t": "Le boosting", "b": ["Des modèles faibles ajoutés successivement, chacun corrigeant les erreurs du précédent", "Gradient boosting, XGBoost, LightGBM", "Souvent la meilleure performance sur données tabulaires", "Réglage des hyperparamètres : taux d’apprentissage, profondeur, nombre d’arbres"], "k": "Performance élevée, mais interprétabilité à construire."}, {"t": "Évaluer un modèle", "b": ["Régression : erreur quadratique moyenne, erreur absolue", "Classification : matrice de confusion, AUC, précision, rappel", "Validation croisée pour une estimation fiable", "Compromis biais-variance : éviter le sur-apprentissage"], "k": "On juge un modèle sur des données qu’il n’a jamais vues."}, {"t": "Apprentissage non supervisé", "b": ["k-means : regrouper des individus similaires", "Classification hiérarchique et dendrogrammes", "Analyse en composantes principales (ACP) : réduire la dimension", "Usage : segmentation de clientèle, détection d’anomalies"], "k": "Découvrir des groupes sans les connaître à l’avance."}, {"t": "Les outils : R et Python", "b": ["R : tidyverse, tidymodels, caret, ggplot2", "Python : pandas, scikit-learn, XGBoost, matplotlib", "Notebooks (Jupyter, Quarto) pour des analyses reproductibles", "Versionner son code avec Git"], "k": "Python : modele = RandomForestClassifier().fit(X_train, y_train)"}, {"t": "Interprétabilité et éthique", "b": ["Expliquer une prédiction : importance des variables, valeurs de Shapley (SHAP)", "Détecter et corriger les biais et discriminations", "RGPD et règlement européen sur l’IA (AI Act)", "En assurance, un modèle doit pouvoir être justifié devant le superviseur et le client"], "k": "Un modèle performant mais inexplicable n’est pas déployable."}, {"t": "Synthèse et projet", "b": ["Démarche : question → données → modèle → évaluation → interprétation", "Projet : prédire la sinistralité d’un portefeuille automobile en R et en Python", "Comparer un GLM, une forêt aléatoire et un modèle de boosting", "Restitution : notebook commenté et présentation orale"], "k": "Le meilleur modèle est celui que l’on comprend et que l’on sait défendre."}]}, {"id": "durabilite-esg", "titre": "Durabilité en Banque-Assurance et critères ESG", "sous_titre": "Risques, réglementation et limites des notations ESG", "public": "Master 1 et 2 · finance, actuariat, développement durable", "accent": "3C7A3B", "fichier": "Cours_Durabilite_ESG.pptx", "diapos": [{"t": "Pourquoi la durabilité concerne la finance", "b": ["Risques physiques : catastrophes naturelles, chaleur, sécheresse, submersion", "Risques de transition : réglementation, technologie, préférences des clients", "Risques de responsabilité : contentieux climatiques et sociaux", "La « tragédie des horizons » : des risques au-delà de l’horizon habituel de décision"], "k": "Le climat est un risque financier, pas seulement un enjeu de réputation."}, {"t": "Les critères ESG", "b": ["Environnement : émissions, énergie, eau, biodiversité, déchets", "Social : conditions de travail, santé, sécurité, droits humains", "Gouvernance : indépendance du conseil, rémunérations, éthique, transparence", "Utilisés pour l’analyse, la sélection et le pilotage des investissements"], "k": "E · S · G : trois piliers, des centaines d’indicateurs possibles."}, {"t": "Le cadre européen", "b": ["Plan d’action de 2018 pour une finance durable", "Taxonomie : classification des activités durables", "SFDR : transparence des produits financiers (articles 6, 8 et 9)", "CSRD et normes ESRS : reporting de durabilité des entreprises"], "k": "Classer (taxonomie) · Informer (SFDR) · Publier (CSRD)"}, {"t": "Des notations ESG qui divergent", "b": ["Les grandes agences attribuent des notes très différentes à une même entreprise", "Corrélation moyenne d’environ 0,54 entre agences (Berg, Kölbel et Rigobon, 2022)", "Sources de divergence : périmètre, mesure et pondération des critères", "Conséquence : signaux brouillés pour les investisseurs"], "k": "Une même entreprise peut être « leader » chez l’un et « à risque » chez l’autre."}, {"t": "Banque : climat et risque de crédit", "b": ["Les risques climatiques se transmettent par le risque de crédit des emprunteurs", "Exposition des secteurs carbonés et des biens immobiliers", "Stress tests climatiques : exercice pilote de l’ACPR en 2020, scénarios du NGFS", "Attentes de la BCE sur la gestion des risques climatiques"], "k": "Un actif échoué aujourd’hui est un défaut de crédit demain."}, {"t": "Assurance : souscription et placements", "b": ["Hausse de la fréquence et du coût des événements climatiques", "Régime CatNat en France et question de l’assurabilité", "Intégration des scénarios climatiques dans l’ORSA", "Politique d’investissement : exclusions, alignement, engagement"], "k": "L’assureur est exposé des deux côtés du bilan."}, {"t": "Les stratégies d’investissement responsable", "b": ["Exclusion sectorielle ou normative", "Best-in-class : sélectionner les meilleurs de chaque secteur", "Engagement actionnarial et vote en assemblée générale", "Investissement à impact : intentionnalité et mesure"], "k": "Exclure · Sélectionner · Engager · Financer l’impact"}, {"t": "Données et reporting", "b": ["Des données hétérogènes, souvent estimées ou déclaratives", "Le reporting CSRD améliore progressivement la disponibilité des données", "Importance de la traçabilité et de la vérification", "Les données chiffrées ne doivent jamais être générées par un modèle de langage"], "k": "Une finance durable a d’abord besoin de données fiables."}, {"t": "Limites de l’ESG et cadre I-S-Q", "b": ["La moyenne E, S, G permet à une bonne gouvernance de compenser un mauvais bilan environnemental", "Le cadre I-S-Q propose trois cercles hiérarchiques : Inerte, Sensible, Qualité", "I et S sont des conditions, Q est une bonification", "Notation sous forme de profil, par exemple I2 / S1 / Q3"], "k": "Une excellente gouvernance ne rend pas durable une activité insoutenable."}, {"t": "Synthèse et étude de cas", "b": ["Durabilité = nouveaux risques + nouvelle réglementation + nouvelles données", "Étude de cas : comparer les notations ESG d’entreprises du CAC 40", "Exercice : appliquer la grille I-S-Q à un secteur", "Prolongement : Bureau d’étude EURIA sur les critères ESG"], "k": "Mesurer mieux pour décider mieux."}]}, {"id": "risques-financiers", "titre": "Gestion des risques financiers", "sous_titre": "Marché, crédit et liquidité", "public": "Master 1 et 2 · finance, actuariat, gestion des risques", "accent": "8E6D22", "fichier": "Cours_Gestion_des_risques_financiers.pptx", "diapos": [{"t": "Panorama des risques financiers", "b": ["Risque de marché : variation des prix, taux, devises, actions", "Risque de crédit : défaut ou dégradation d’une contrepartie", "Risque de liquidité : ne pas pouvoir payer ou vendre à temps et à bon prix", "Cadres réglementaires : Bâle III pour les banques, Solvabilité II pour les assureurs"], "k": "Marché · Crédit · Liquidité : trois risques liés entre eux en période de crise."}, {"t": "Risque de marché : la mesure", "b": ["Value at Risk (VaR) : perte maximale à un niveau de confiance donné", "Expected Shortfall : perte moyenne au-delà de la VaR (adoptée par FRTB)", "Méthodes historique, paramétrique et Monte-Carlo", "Backtesting : comparer les pertes réelles aux prévisions"], "k": "VaR à 99 % sur 10 jours : une perte dépassée seulement 1 jour sur 100"}, {"t": "Risque de marché : la couverture", "b": ["Sensibilités : duration et convexité pour les taux", "Grecs des options : delta, gamma, vega", "Couverture par produits dérivés (swaps, futures, options)", "Limites de risque et suivi quotidien"], "k": "ΔPrix ≈ −Duration modifiée × Prix × Δtaux"}, {"t": "Risque de crédit : les composantes", "b": ["Probabilité de défaut (PD)", "Perte en cas de défaut (LGD)", "Exposition au moment du défaut (EAD)", "La perte attendue est provisionnée, la perte inattendue est couverte par du capital"], "k": "Perte attendue = PD × LGD × EAD"}, {"t": "Risque de crédit : les modèles", "b": ["Notation interne et externe (agences de notation)", "Modèle de Merton : le défaut comme option sur la valeur des actifs", "Modèle de Vasicek, à la base de l’approche IRB de Bâle", "Risque de concentration et corrélation des défauts"], "k": "Le capital couvre les pertes rares, pas les pertes moyennes."}, {"t": "Risque de liquidité : définitions", "b": ["Liquidité de financement : faire face à ses sorties de trésorerie", "Liquidité de marché : vendre un actif sans forte décote", "Ratios bancaires : LCR (30 jours) et NSFR (1 an)", "Spirales de liquidité en période de crise (2008, mars 2020)"], "k": "LCR = actifs liquides de haute qualité ÷ sorties nettes à 30 jours ≥ 100 %"}, {"t": "Mesurer la liquidité d’un actif", "b": ["Liquidité juridique : contraintes du droit et de l’organisation des marchés", "Liquidité financière : surface ΔPTVα(Q, t), décote pour vendre Q en un délai t", "Indicateur synthétique L = x·I₁ + (1 − x)·I₂, notation de A à F", "Travaux de recherche avec Frédéric Planchet"], "k": "Pour l’assureur prévoyance, l’illiquidité est d’abord un risque de délai."}, {"t": "Gestion actif-passif", "b": ["Adosser les flux d’actifs aux engagements du passif", "Écarts de duration et risque de réinvestissement", "Stratégies de liquidation optimale en crise de trésorerie", "Arbitrage rendement / liquidité sur la frontière efficiente"], "k": "Une stratégie de liquidation optimale peut réduire de 26 % le coût d’une crise."}, {"t": "Stress tests et appétence au risque", "b": ["Scénarios historiques et hypothétiques", "Stress tests inversés : quel choc mettrait l’établissement en difficulté ?", "Appétence au risque : limites fixées par la direction", "Interactions entre risques : un choc de marché devient un choc de liquidité"], "k": "Un stress test sert à décider, pas seulement à mesurer."}, {"t": "Synthèse et exercice", "b": ["Identifier, mesurer, couvrir et piloter chaque risque", "Exercice : calculer la VaR et l’Expected Shortfall d’un portefeuille en Python", "Exercice : perte attendue d’un portefeuille de prêts", "Étude de cas : noter la liquidité de huit classes d’actifs"], "k": "Gérer un risque, c’est d’abord savoir le mesurer."}]}]</script><!-- cours:fin -->
+  </div>
+
+  <div class="stack">
+    <div class="section-head"><span class="eyebrow">Expérience</span><h3>Premières expériences dans le milieu académique</h3></div>
+    <ol class="timeline" reversed>
+      <li class="next"><span class="when">2026 – 2027</span><div class="what"><h4>Encadrement de groupes de réflexion</h4><span class="org">Partenariat Université Paris Dauphine × Jeunes IHEDN</span></div></li>
+      <li><span class="when">2025 – 2026</span><div class="what"><h4>Encadrement d’un Bureau d’étude</h4><span class="org">EURIA, Master 1</span><p>Projet étudiant collectif sur les critères ESG en Banque &amp; Assurance.</p></div></li>
+      <li><span class="when">2020 – 2022</span><div class="what"><h4>Cours de mathématiques et de physique-chimie</h4><span class="org">Niveau Terminale</span></div></li>
+    </ol>
+  </div>
+
+  <div class="stack">
+    <div class="section-head"><span class="eyebrow">Projet</span><h3>TPE, Théorie Pratique de l’Économie</h3></div>
+    <div class="tpe">
+      <p class="lead">Un cours complet sur l’économie et la finance en pratique.</p>
+      <p>TPE relie la théorie aux situations concrètes : chaque notion renvoie aux parties qui l’éclairent, des codes couleurs guident la lecture, et de nombreux exemples et exercices permettent de s’approprier les mécanismes de l’économie et de la finance.</p>
+      <ul class="chips">
+        <li>Liens entre les parties</li><li>Codes couleurs</li><li>Beaucoup d’exemples</li><li>Exercices</li>
+      </ul>
+      <span class="soon">Bientôt en ligne</span>
+    </div>
+  </div>
+
+  <div class="stack" id="collection">
+    <div class="section-head"><span class="eyebrow">Collection</span><h3>je-suis-les-sciences.com</h3></div>
+    <div class="collection">
+      <p>Plus globalement, j’aimerais lancer une collection de cours et de parcours d’apprentissage interactifs, jusqu’au niveau L3, dans quatre disciplines.</p>
+      <div class="sites">
+        <div><h4>Mathématiques</h4><span class="url">je-suis-les-mathématiques.com</span><span class="soon">Lien à venir</span></div>
+        <div><h4>Physique-chimie</h4><span class="url">je-suis-la-physique-chimie.com</span><span class="soon">Lien à venir</span></div>
+        <div><h4>Biologie</h4><span class="url">je-suis-la-biologie.com</span><span class="soon">Lien à venir</span></div>
+        <div><h4>Économie</h4><span class="url">je-suis-l-economie.com</span><span class="soon">Lien à venir</span></div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar"><strong id="viewer-title"></strong><button type="button" class="viewer-close" aria-label="Fermer l’aperçu">×</button></div>
+    <div class="slide" id="viewer-slide" aria-live="polite"></div>
+    <div class="viewer-nav">
+      <button type="button" class="btn" data-step="-1">← Précédente</button>
+      <span class="count" id="viewer-count"></span>
+      <button type="button" class="btn" data-step="1">Suivante →</button>
+    </div>
+  </dialog>
+</section>
+
+<!-- ============ POLITIQUE ============ -->
+<section class="panel" id="panel-politique" data-panel="politique" aria-label="Politique" hidden>
+  <div class="stack">
+    <span class="eyebrow">Politique</span>
+    <h2>Engagement politique</h2>
+    <p class="lead">Mon initiative politique : LED-initiative.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="https://led-initiative.fr" target="_blank" rel="noopener">
+      <span class="meta">Initiative politique</span><h4>LED-initiative</h4><p class="muted">led-initiative.fr</p>
+      <span class="more">Visiter le site →</span>
+    </a>
+  </div>
 </section>
 
 <!-- ============ OUTILS ============ -->
 <section class="panel" id="panel-outils" data-panel="outils" aria-label="Sites outils" hidden>
   <div class="stack">
     <span class="eyebrow">Sites outils</span>
-    <h2>Outils et liens</h2>
-    <p class="lead">Les applications que j’ai construites et les ressources que j’utilise.</p>
+    <h2>Outils et ressources</h2>
+    <p class="lead">Les applications que j’ai construites et mes ressources coups de cœur.</p>
   </div>
-  <div class="cards">
-    <a class="card" href="https://www.linkedin.com/in/matthieu-moreau-le-breton-b0a248184/" target="_blank" rel="noopener">
-      <span class="meta">Réseau</span><h4>LinkedIn</h4><p class="muted">Parcours détaillé et actualités.</p>
-    </a>
-    <div class="card">
-      <span class="meta">Application · Streamlit</span><h4>Outil d’analyse ESG (Convergence)</h4>
-      <p class="muted">Analyse automatisée en Python des reportings ESG du CAC 40.</p>
-      <span class="todo">À compléter : lien, si l’outil est public</span>
+
+  <div class="stack">
+    <div class="section-head"><span class="eyebrow">Mes réalisations</span><h3>Applications</h3></div>
+    <div class="cards">
+      <a class="card" href="https://app-liquidite.onrender.com/" target="_blank" rel="noopener">
+        <span class="meta">Application web</span><h4>App Liquidité</h4><p class="muted">Mon application en ligne pour mesurer la liquidité des actifs financiers.</p>
+      </a>
+      <a class="card" href="https://stats-facile-12.onrender.com/generation" target="_blank" rel="noopener">
+        <span class="meta">Application web</span><h4>Stats Facile</h4><p class="muted">Mon application en ligne pour faire des statistiques simplement.</p>
+      </a>
     </div>
-    <a class="card" href="https://stats-facile-12.onrender.com/generation" target="_blank" rel="noopener">
-      <span class="meta">Application web</span><h4>Stats Facile</h4><p class="muted">Mon application en ligne pour faire des statistiques simplement.</p>
-    </a>
-    <a class="card" href="https://github.com/M-au-Cube/" target="_blank" rel="noopener">
-      <span class="meta">Code</span><h4>GitHub</h4><p class="muted">Mes dépôts : applications Streamlit, Convergence, et le code de ce site.</p>
-    </a>
+  </div>
+
+  <div class="stack">
+    <div class="section-head"><span class="eyebrow">Ressources</span><h3>Coups de cœur</h3></div>
+    <h4>Thème « Économie »</h4>
+    <div class="cards">
+      <a class="card" href="https://www.vernimmen.net/" target="_blank" rel="noopener">
+        <span class="meta">Livre · 2026</span><h4>Finance d’entreprise, Vernimmen</h4>
+        <p class="muted">Le manuel de référence de la finance d’entreprise, mis à jour chaque année. Le site du livre propose des ressources complémentaires.</p>
+        <span class="more">Visiter le site du livre →</span>
+      </a>
+      <div class="card">
+        <span class="meta">Bande dessinée · série</span><h4>Largo Winch</h4>
+        <p class="muted">La série de Jean Van Hamme et Philippe Francq : la haute finance et la vie des grands groupes, en aventures.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -437,18 +745,67 @@ footer .wrap { padding-block: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 
 
 <script>
 (function () {
-  var tabs = ["profil", "entrepreneuriat", "recherche", "education", "outils"];
+  var tabs = ["profil", "entrepreneuriat", "recherche", "education", "politique", "outils"];
   function show() {
     var id = (location.hash || "").replace("#", "");
-    if (id === "cv") id = "profil";
+    var alias = { cv: "profil", formation: "profil", convergence: "entrepreneuriat", chaire: "recherche", cours: "education", collection: "education" };
+    var anchor = alias[id] ? id : null;
+    if (alias[id]) id = alias[id];
     if (tabs.indexOf(id) < 0) id = "profil";
     document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.dataset.panel !== id; });
     document.querySelectorAll("[data-tab]").forEach(function (a) {
       if (a.dataset.tab === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    return anchor;
   }
-  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
-  show();
+  function go() {
+    var a = show(), el = a && document.getElementById(a);
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", go);
+  var first = show(), firstEl = first && document.getElementById(first);
+  if (firstEl) firstEl.scrollIntoView();
+
+  // Aperçu des cours : visionneuse de diapositives
+  var dataEl = document.getElementById("cours-data"), dlg = document.getElementById("viewer");
+  if (dataEl && dlg && dlg.showModal) {
+    var cours = JSON.parse(dataEl.textContent), cur = null, idx = 0;
+    var slideEl = document.getElementById("viewer-slide"), countEl = document.getElementById("viewer-count");
+    function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+    function render() {
+      var total = cur.diapos.length + 1;
+      dlg.style.setProperty("--accent", "#" + cur.accent);
+      if (idx === 0) {
+        slideEl.className = "slide is-title";
+        slideEl.innerHTML = "<h5>" + esc(cur.titre) + "</h5><p>" + esc(cur.sous_titre) + "</p><small>" + esc(cur.public) + "<br>Aperçu du cours · Matthieu Moreau-Le Breton</small>";
+      } else {
+        var d = cur.diapos[idx - 1];
+        slideEl.className = "slide is-content";
+        slideEl.innerHTML = '<div class="slide-head"><span class="slide-num">' + idx + "</span><h5>" + esc(d.t) + "</h5></div><ul>" +
+          d.b.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+          "</ul><aside><b>À RETENIR</b><span>" + esc(d.k) + '</span></aside><div class="slide-foot"><span>' + esc(cur.titre) + "</span><span>" + (idx + 1) + "</span></div>";
+      }
+      countEl.textContent = (idx + 1) + " / " + total;
+      dlg.querySelector('[data-step="-1"]').disabled = idx === 0;
+      dlg.querySelector('[data-step="1"]').disabled = idx === total - 1;
+    }
+    document.querySelectorAll("[data-course]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        cur = cours.filter(function (c) { return c.id === b.dataset.course; })[0]; idx = 0;
+        document.getElementById("viewer-title").textContent = cur.titre;
+        render(); dlg.showModal();
+      });
+    });
+    dlg.querySelectorAll("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () { idx = Math.max(0, Math.min(cur.diapos.length, idx + Number(b.dataset.step))); render(); });
+    });
+    dlg.querySelector(".viewer-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" && idx < cur.diapos.length) { idx++; render(); }
+      if (e.key === "ArrowLeft" && idx > 0) { idx--; render(); }
+    });
+  }
 
   // Marches aléatoires en fond d'en-tête
   var c = document.getElementById("walks"), ctx = c.getContext("2d");
